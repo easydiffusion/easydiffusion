@@ -22,6 +22,7 @@ const IMAGE_EDITOR_BUTTONS = [
 const defaultToolBegin = (editor, ctx, x, y, is_overlay = false) => {
     ctx.beginPath()
     ctx.moveTo(x, y)
+    ctx.lineTo(x + 0.01, y)
 }
 const defaultToolMove = (editor, ctx, x, y, is_overlay = false) => {
     ctx.lineTo(x, y)

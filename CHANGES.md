@@ -1,6 +1,7 @@
 # What's new?
 
 ## v4 (preview)
+* Unreleased - Fix single-click drawing in the image editor and inpainting mask.
 * 4.5.1 - 24 Jul 2026 - Improve Easy Diffusion's startup time by removing unnecessary steps or running them in parallel.
 * 4.5.0 - 3 Jul 2026 - Option in the Settings tab to choose the Vulkan backend, if using the v4 engine with a compatible GPU.
 * 4.4.0 - 5 Jun 2026 - Update to sdkit v3.3, which adds support for new models: [Lens](https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/lens.md) and [PiD](https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/pid.md), along with a bunch of bug fixes to rendering.
