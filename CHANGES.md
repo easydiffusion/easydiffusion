@@ -1,6 +1,7 @@
 # What's new?
 
 ## v4 (preview)
+* 4.6.3 - 21 Dec 2026 - Fix first-click behavior in the Image Editor (regression in recent versions of Chrome with zero path lengths).
 * 4.6.2 - 3 Nov 2026 - Detect FLUX.3 Image (Klein / Klein Base), FLUX.2, Qwen-Image-2.1, MOSS-Image, Z-Image, Ernie Image, Lens, PiD and Krea2 models in the UI, and show the reference image picker for models that support image editing with reference images (FLUX.3 Image Klein / Klein Base, FLUX.2 and Klein, Qwen-Image-2.1).
 * 4.6.1 - 28 Oct 2026 - Add support for [MOSS-Image](https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/moss_image.md) and [image editing with Qwen-Image-2.1](https://github.com/leejet/stable-diffusion.cpp/blob/master/docs/qwen_image_2.1.md). For Qwen Image 2.1 Edit, put the vision llm model in the `text-encoder` folder. For MOSS-Image, put the tokenizer in a `tokenizer` folder.
 * 4.6.1 - 28 Oct 2026 - Fix the `base64.encodestring`/`base64.decodestring` crash when saving files to the bucket database (e.g. LoRA keywords).
@@ -31,6 +32,7 @@
 v3.5 is currently an optional upgrade, and you can switch between the v3.0 (diffusers) engine and the v3.5 (webui) engine using the `Settings` tab in the UI.
 
 ### Detailed changelog
+* 3.5.17 - 21 Dec 2026 - Fix first-click behavior in the Image Editor (regression in recent versions of Chrome with zero path lengths).
 * 3.5.16 - 28 Oct 2026 - Fix the `base64.encodestring`/`base64.decodestring` crash when saving files to the bucket database (e.g. LoRA keywords).
 * 3.5.15 - 24 Jul 2026 - Improve Easy Diffusion's startup time by removing unnecessary steps or running them in parallel.
 * 3.5.14 - 31 Mar 2026 - (Internal code changes) Merge v3.5 and v4 engine into the main branch. This brings back the streamlined release process of landing new features first in beta, and then merging into the main branch after testing.
@@ -70,6 +72,7 @@ v3.5 is currently an optional upgrade, and you can switch between the v3.0 (diff
 - **Major rewrite of the code** - We've switched to using diffusers under-the-hood, which allows us to release new features faster, and focus on making the UI and installer even easier to use.
 
 ### Detailed changelog
+* 3.0.19 - 21 Dec 2026 - Fix first-click behavior in the Image Editor (regression in recent versions of Chrome with zero path lengths).
 * 3.0.18 - 28 Oct 2026 - Fix the `base64.encodestring`/`base64.decodestring` crash when saving files to the bucket database (e.g. LoRA keywords).
 * 3.0.17 - 24 Jul 2026 - Improve Easy Diffusion's startup time by removing unnecessary steps or running them in parallel.
 * 3.0.16 - 17 Apr 2025 - Warn when using duplicate LoRAs. Thanks @majiayu000.

@@ -19,19 +19,50 @@ const IMAGE_EDITOR_BUTTONS = [
     },
 ]
 
+// Browsers prune zero-length line segments from a stroked path (per the canvas
+// spec), so a single click that only does moveTo(x, y) + lineTo(x, y) renders
+// nothing, even with round line caps. Track whether the pointer actually moved
+// during a tool stroke so we can draw a dot for a click instead.
+const toolPathState = new WeakMap()
+const toolPathBegin = (ctx, x, y) => {
+    toolPathState.set(ctx, { x: x, y: y, moved: false })
+}
+const toolPathMove = (ctx, x, y) => {
+    var state = toolPathState.get(ctx)
+    if (state && (state.x != x || state.y != y)) {
+        state.moved = true
+        state.x = x
+        state.y = y
+    }
+}
+const toolPathHasMoved = (ctx) => {
+    var state = toolPathState.get(ctx)
+    return !state || state.moved
+}
+const drawBrushDot = (ctx, x, y) => {
+    ctx.beginPath()
+    ctx.arc(x, y, ctx.lineWidth / 2, 0, Math.PI * 2)
+    ctx.fill()
+}
 const defaultToolBegin = (editor, ctx, x, y, is_overlay = false) => {
     ctx.beginPath()
     ctx.moveTo(x, y)
+    toolPathBegin(ctx, x, y)
 }
 const defaultToolMove = (editor, ctx, x, y, is_overlay = false) => {
     ctx.lineTo(x, y)
+    toolPathMove(ctx, x, y)
     if (is_overlay) {
         ctx.clearRect(0, 0, editor.width, editor.height)
         ctx.stroke()
     }
 }
 const defaultToolEnd = (editor, ctx, x, y, is_overlay = false) => {
-    ctx.stroke()
+    if (!is_overlay && !toolPathHasMoved(ctx)) {
+        drawBrushDot(ctx, x, y)
+    } else {
+        ctx.stroke()
+    }
     if (is_overlay) {
         ctx.clearRect(0, 0, editor.width, editor.height)
     }
@@ -57,6 +88,7 @@ const IMAGE_EDITOR_TOOLS = [
         begin: defaultToolBegin,
         move: (editor, ctx, x, y, is_overlay = false) => {
             ctx.lineTo(x, y)
+            toolPathMove(ctx, x, y)
             if (is_overlay) {
                 ctx.clearRect(0, 0, editor.width, editor.height)
                 ctx.globalCompositeOperation = "source-over"
@@ -69,7 +101,11 @@ const IMAGE_EDITOR_TOOLS = [
             }
         },
         end: (editor, ctx, x, y, is_overlay = false) => {
-            ctx.stroke()
+            if (!is_overlay && !toolPathHasMoved(ctx)) {
+                drawBrushDot(ctx, x, y)
+            } else {
+                ctx.stroke()
+            }
             if (is_overlay) {
                 ctx.clearRect(0, 0, editor.width, editor.height)
                 editor.canvas_current.style.opacity = ""
